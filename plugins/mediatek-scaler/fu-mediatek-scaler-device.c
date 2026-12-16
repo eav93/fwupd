@@ -432,6 +432,10 @@ fu_mediatek_scaler_device_setup(FuDevice *device, GError **error)
 	if (!fu_mediatek_scaler_device_ensure_firmware_version(self, error))
 		return FALSE;
 
+	/* warn the user before starting the update */
+	if (fu_device_has_private_flag(device, FWUPD_MEDIATEK_SCALER_FLAG_DISPLAY_OFF_FOR_RESET))
+		fu_device_add_flag(device, FWUPD_DEVICE_FLAG_AFFECTS_DISPLAY);
+
 	/* success */
 	return TRUE;
 }

@@ -102,6 +102,8 @@ Since: 2.0.0
 Turn off the display output while the scaler resets, as some GPUs cannot recover
 the DisplayPort link if the scaler resets when it is active.
 
+The user is also warned before the update is started.
+
 Since: 2027.0
 
 ## External Interface Access
